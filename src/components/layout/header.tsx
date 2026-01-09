@@ -19,21 +19,8 @@ export default function Header() {
   const pathname = usePathname();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
 
-  const NavLink = ({ href, label, className }: { href: string; label: string, className?: string }) => {
+  const NavLink = ({ href, label, className }: { href: string; label: string; className?: string }) => {
     const isActive = pathname === href;
-    
-    if (href !== '/') {
-        return (
-            <span
-                className={cn(
-                    'text-sm font-medium text-muted-foreground cursor-not-allowed opacity-50',
-                    className
-                )}
-            >
-                {label}
-            </span>
-        );
-    }
 
     return (
       <Link
